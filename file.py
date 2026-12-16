@@ -1,13 +1,6 @@
-def greet(name: str) -> str:
-    cleaned = name.strip()
-    if not cleaned:
-        raise ValueError("Name cannot be empty")
-    return f"Hello, {cleaned}! Pipeline is live."
-
-
-def add(a: int, b: int) -> int:
+def add(a, b):
     return a + b
 
-
-if __name__ == "__main__":
-    print(greet("Jenkins"))
+# Intentional bug to test Jenkins: 2 + 2 should be 4, not 5
+assert add(2, 2) == 5, "Math check failed!"
+print("All checks passed!")

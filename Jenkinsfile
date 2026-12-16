@@ -22,7 +22,8 @@ pipeline {
         stage('Test') {
             steps {
                 echo 'Running file.py...'
-                sh '''python3 pip install --break-system-packages -r requrements.txt'''
+                sh '''python3 -m pip install --break-system-packages -r requrements.txt
+                    python3 file.py'''
             }
         }
 

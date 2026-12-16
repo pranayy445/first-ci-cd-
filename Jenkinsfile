@@ -14,7 +14,7 @@ pipeline {
                 echo 'Checking Python syntax...'
                 sh '''
                     python3 --version
-                    python3 -m py_complile file.py
+                    python3 -m py_compile file.py
                 '''
             }
         }

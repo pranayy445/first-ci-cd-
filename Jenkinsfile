@@ -5,7 +5,7 @@ pipeline {
         stage('Checkout') {
             steps {
                 echo 'Workspace files:'
-                sh 'ls -la'
+                sh 'cat file.py'
             }
         }
 
@@ -14,7 +14,7 @@ pipeline {
                 echo 'Checking Python syntax...'
                 sh '''
                     python3 --version
-                    python3 -m py_compile file.py
+                    python3 -m py_complile file.py
                 '''
             }
         }
@@ -22,7 +22,7 @@ pipeline {
         stage('Test') {
             steps {
                 echo 'Running file.py...'
-                sh 'python3 file.py'
+                sh '''python3 pip install --break-system-packages -r requrements.txt'''
             }
         }
 

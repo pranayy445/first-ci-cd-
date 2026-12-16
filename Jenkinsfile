@@ -4,27 +4,41 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                echo 'Repository already checked out by Jenkins SCM.'
+                echo 'Workspace files:'
                 sh 'ls -la'
             }
         }
 
         stage('Build') {
             steps {
-                echo 'Building...'
+                echo 'Checking Python syntax...'
+                sh '''
+                    python3 --version
+                    python3 -m py_compile file.py
+                '''
             }
         }
 
         stage('Test') {
             steps {
-                echo 'Testing...'
+                echo 'Running file.py...'
+                sh 'python3 file.py'
             }
         }
 
         stage('Deploy') {
             steps {
-                echo 'Deploying...'
+                echo 'Deploy stage ready.'
             }
+        }
+    }
+
+    post {
+        success {
+            echo 'Pipeline succeeded!'
+        }
+        failure {
+            echo 'Pipeline failed—check Console Output above.'
         }
     }
 }
